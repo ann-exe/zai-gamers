@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+node_modules/
+raporty/
+wyniki.csv
