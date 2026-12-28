@@ -39,6 +39,6 @@ class ApiTestCase(TestCase):
 
     def assertProblem(self, response, status):
         self.assertEqual(response.status_code, status, response.content)
-        self.assertEqual(response["Content-Type"], "application/problem+json")
+        self.assertEqual(response["Content-Type"], "application/problem+json; charset=utf-8")
         self.assertEqual(response.json()["status"], status)
         self.assertTrue(response.json()["title"])

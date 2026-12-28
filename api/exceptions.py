@@ -5,7 +5,7 @@ from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.views import exception_handler
 
-PROBLEM_JSON = "application/problem+json"
+PROBLEM_JSON = "application/problem+json; charset=utf-8"
 
 
 class UnprocessableEntity(APIException):
@@ -62,4 +62,4 @@ def problem_details_handler(exc, context):
 
 def server_error(request):
     problem = build_problem(500, "Wystąpił nieoczekiwany błąd serwera.", request.path)
-    return JsonResponse(problem, status=500, content_type=PROBLEM_JSON)
+    return JsonResponse(problem, status=500, content_type=PROBLEM_JSON, json_dumps_params={"ensure_ascii": False})
